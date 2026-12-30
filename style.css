@@ -1,0 +1,253 @@
+:root {
+  --bg: #c3a7c9;
+  --bg-claro: #f1ede6;
+  --superficie: #ffffff;
+  --texto: #325819;
+  --texto-suave: #0c411a;
+  --primaria: #5dd319;
+  --primaria-hover: #1e5a1c;
+  --borda: #e3ded4;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--bg);
+  color: var(--texto);
+  line-height: 1.65;
+}
+
+h1, h2, h3, .marca, .citacao {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.estreito {
+  max-width: 720px;
+}
+
+/* Cabeçalho */
+.topo {
+  position: sticky;
+  top: 0;
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borda);
+  z-index: 10;
+}
+
+.topo-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  gap: 1rem;
+}
+
+.marca {
+  font-size: 1.6rem;
+  color: var(--primaria);
+  text-decoration: none;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--texto);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  color: var(--primaria);
+}
+
+/* Hero */
+.hero {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primaria);
+  background: var(--bg-claro);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  margin-bottom: 1.75rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.btn-primario {
+  background: var(--primaria);
+  color: #fff;
+}
+
+.btn-primario:hover {
+  background: var(--primaria-hover);
+}
+
+.btn-secundario {
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  background: var(--superficie);
+}
+
+.btn-secundario:hover {
+  border-color: var(--primaria);
+}
+
+.hero-card {
+  background: var(--bg-claro);
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.citacao {
+  font-size: 1.55rem;
+  color: var(--texto);
+  margin-bottom: 1rem;
+}
+
+.crp {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* Seções */
+.secao {
+  padding: 4rem 0;
+}
+
+.secao-clara {
+  background: var(--bg-claro);
+}
+
+.secao h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.secao p {
+  color: var(--texto-suave);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+}
+
+.card h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.6rem;
+  color: var(--primaria);
+}
+
+/* Contato */
+.contato-box {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+  padding: 2.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.info-extra {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Rodapé */
+.rodape {
+  border-top: 1px solid var(--borda);
+  padding: 1.8rem 0;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.rodape-conteudo {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 820px) {
+  .hero-grid,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contato-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
